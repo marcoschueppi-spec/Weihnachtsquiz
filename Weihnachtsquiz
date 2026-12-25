@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fortnite &amp; Brawl Stars Weihnachts-Quiz</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #12182b; color: #f5f7ff; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 16px; }
+    .card { background: #1d2744; border: 2px solid #4cc9f0; border-radius: 16px; max-width: 560px; width: 100%; padding: 24px; box-shadow: 0 14px 32px rgba(0,0,0,.4); }
+    h1 { margin-top: 0; color: #ffd166; }
+    .q { margin: 16px 0; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    label { display: block; margin: 6px 0; cursor: pointer; }
+    button { background: #ffbe0b; color: #12182b; font-weight: 700; border: 0; padding: 12px 18px; border-radius: 10px; font-size: 16px; cursor: pointer; width: 100%; margin-top: 12px; }
+    button:hover { background: #f4ad00; }
+    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #8d99ae; margin-top: 8px; font-size: 15px; box-sizing: border-box; }
+    .voucher { display: none; margin-top: 20px; background: #fffdf5; color: #12182b; border: 3px dashed #e63946; border-radius: 14px; padding: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎮 Fortnite &amp; Brawl Stars Quiz</h1>
+    <p>Mindestens <strong>4 von 6</strong> richtig – dann schaltest du deinen Spiele-Gutschein frei!</p>
+
+    <div class="q">
+      <strong>1. (Fortnite) Womit fliegst du zu Beginn einer Runde über die Insel?</strong>
+      <label><input type="radio" name="q1" value="0"> U-Boot</label>
+      <label><input type="radio" name="q1" value="1"> Battle Bus</label>
+      <label><input type="radio" name="q1" value="0"> Heißluftballon</label>
+    </div>
+
+    <div class="q">
+      <strong>2. (Fortnite) Welches Material ist meist am schnellsten gebaut, aber feuerempfindlich?</strong>
+      <label><input type="radio" name="q2" value="1"> Holz</label>
+      <label><input type="radio" name="q2" value="0"> Stein</label>
+      <label><input type="radio" name="q2" value="0"> Metall</label>
+    </div>
+
+    <div class="q">
+      <strong>3. (Fortnite) Was ist das Hauptziel im Battle Royale?</strong>
+      <label><input type="radio" name="q3" value="0"> Die meisten Bäume fällen</label>
+      <label><input type="radio" name="q3" value="1"> Als Letzter überleben (Victory Royale)</label>
+      <label><input type="radio" name="q3" value="0"> 100 Münzen sammeln</label>
+    </div>
+
+    <div class="q">
+      <strong>4. (Brawl Stars) In welchem Modus geht es um 10 Edelsteine?</strong>
+      <label><input type="radio" name="q4" value="0"> Showdown</label>
+      <label><input type="radio" name="q4" value="1"> Gem Grab (Juwelenjagd)</label>
+      <label><input type="radio" name="q4" value="0"> Heist</label>
+    </div>
+
+    <div class="q">
+      <strong>5. (Brawl Stars) Was passiert im Giftnebel beim Showdown?</strong>
+      <label><input type="radio" name="q5" value="1"> Du bekommst Schaden über Zeit</label>
+      <label><input type="radio" name="q5" value="0"> Du wirst unsichtbar</label>
+      <label><input type="radio" name="q5" value="0"> Dein Tempo verdoppelt sich</label>
+    </div>
+
+    <div class="q">
+      <strong>6. (Brawl Stars) Wie heißt die Spezialfähigkeit, die sich durch Treffer auflädt?</strong>
+      <label><input type="radio" name="q6" value="0"> Gadget</label>
+      <label><input type="radio" name="q6" value="1"> Super</label>
+      <label><input type="radio" name="q6" value="0"> Star Power</label>
+    </div>
+
+    <label for="gameChoice"><strong>Dein Wunschspiel für den Gutschein:</strong></label>
+    <input id="gameChoice" type="text" placeholder="z. B. V-Bucks / Brawl Pass / Spiel deiner Wahl" />
+
+    <button onclick="checkQuiz()">Auswerten &amp; Gutschein anzeigen</button>
+    <p id="feedback"></p>
+
+    <div class="voucher" id="voucher">
+      <h2>🎁 Weihnachts-Spiele-Gutschein</h2>
+      <p>Stark gespielt! Du hast das Quiz bestanden.</p>
+      <p><strong>Ausgewähltes Spiel / Paket:</strong> <span id="chosenGame">–</span></p>
+      <small>Gültig ab Weihnachten 2026</small>
+    </div>
+  </div>
+
+  <script>
+    function checkQuiz() {
+      const keys = ["q1", "q2", "q3", "q4", "q5", "q6"];
+      let score = 0;
+      for (const k of keys) {
+        const picked = document.querySelector(`input[name="${k}"]:checked`);
+        if (picked) score += Number(picked.value);
+      }
+      const feedback = document.getElementById("feedback");
+      const voucher = document.getElementById("voucher");
+      if (score >= 4) {
+        const choice = document.getElementById("gameChoice").value.trim() || "Spiel nach Wahl";
+        document.getElementById("chosenGame").textContent = choice;
+        feedback.textContent = `GG! ${score}/6 richtig – Gutschein freigeschaltet.`;
+        voucher.style.display = "block";
+      } else {
+        voucher.style.display = "none";
+        feedback.textContent = `Knapp! ${score}/6 richtig – probier es noch einmal!`;
+      }
+    }
+  </script>
+</body>
+</html>
